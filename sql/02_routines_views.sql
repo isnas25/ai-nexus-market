@@ -21,7 +21,7 @@ AFTER INSERT ON projects
 FOR EACH ROW
 BEGIN
     INSERT INTO project_status_history (project_id, old_status, new_status, changed_at)
-    VALUES (NEW.id, NULL, NEW.status, CURRENT_TIMESTAMP);
+    VALUES (NEW.id, NULL, NEW.status, NEW.created_at);
 END$$
 
 CREATE TRIGGER trg_projects_status_update
@@ -384,3 +384,36 @@ INNER JOIN service_categories sc ON sc.id = s.category_id
 LEFT JOIN projects p ON p.service_id = s.id
 LEFT JOIN assignments a ON a.project_id = p.id
 GROUP BY s.id, s.name, s.is_active, sc.id, sc.name;
+
+DROP FUNCTION IF EXISTS fn_freelancer_average_rating;
+DROP PROCEDURE IF EXISTS sp_list_freelancers_by_skill;
+
+DELIMITER $$
+
+CREATE FUNCTION fn_freelancer_average_rating(p_freelancer_id BIGINT UNSIGNED)
+RETURNS DECIMAL(3,2)
+NOT DETERMINISTIC
+READS SQL DATA
+BEGIN
+    RETURN (
+        SELECT AVG(r.rating)
+        FROM reviews r
+        JOIN freelancer_profiles f ON f.user_id = r.reviewee_id
+        WHERE f.user_id = p_freelancer_id
+    );
+END$$
+
+CREATE PROCEDURE sp_list_freelancers_by_skill(IN p_skill_id INT UNSIGNED)
+READS SQL DATA
+BEGIN
+    SELECT u.id, u.full_name, f.headline, f.hourly_rate,
+           fs.proficiency_level, fn_freelancer_average_rating(u.id) AS average_rating
+    FROM freelancer_skills fs
+    JOIN ai_skills s ON s.id = fs.skill_id AND s.is_active = 1
+    JOIN freelancer_profiles f ON f.user_id = fs.freelancer_id
+    JOIN users u ON u.id = f.user_id AND u.account_status = 'Active'
+    WHERE fs.skill_id = p_skill_id
+    ORDER BY average_rating DESC, u.id;
+END$$
+
+DELIMITER ;

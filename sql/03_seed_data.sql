@@ -242,3 +242,147 @@ INSERT INTO disputes (id, project_id, assignment_id, raised_by_user_id, subject,
 (2, 3, 3, 6, 'Delay in receiving 40 remaining compliance PDFs',
  'Freelancer flagged that 40 policy appendices are still pending upload, which may impact final evaluation date.',
  'Under Review', 'Admin contacted FinSight compliance team to confirm upload schedule.', NULL, '2026-12-03 10:30:00', NULL);
+
+-- Additional fictional coursework scenarios
+START TRANSACTION;
+INSERT INTO ai_services (id, category_id, name, description, base_price) VALUES
+(10, 3, 'Document Search Evaluation', 'Assess retrieval relevance for a document collection.', 1200);
+
+INSERT INTO users (id, email, password_hash, full_name, role, account_status) VALUES
+(10, 'client4@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Maya Silva', 'client', 'Active'),
+(17, 'freelancer5@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Asha Raman', 'freelancer', 'Active'),
+(11, 'client5@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Noah Dias', 'client', 'Active'),
+(18, 'freelancer6@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Dylan Gomes', 'freelancer', 'Active'),
+(12, 'client6@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Lina Fernando', 'client', 'Active'),
+(19, 'freelancer7@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Meera Patel', 'freelancer', 'Active'),
+(13, 'client7@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Ravi Jayasuriya', 'client', 'Active'),
+(20, 'freelancer8@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Eli Silva', 'freelancer', 'Active'),
+(14, 'client8@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Hana Perera', 'client', 'Active'),
+(21, 'freelancer9@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Amal Deen', 'freelancer', 'Active'),
+(15, 'client9@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Samira Deen', 'client', 'Active'),
+(22, 'freelancer10@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Nila Rao', 'freelancer', 'Active'),
+(16, 'client10@ainexus.local', 'DEMO_SETUP_REQUIRED', 'Owen Senanayake', 'client', 'Active');
+
+INSERT INTO client_profiles (user_id, client_type, organization_name, industry) VALUES
+(10, 'Organization', 'Invoice field extraction Studio', 'Technology'),
+(11, 'Organization', 'Retail demand forecast Studio', 'Technology'),
+(12, 'Organization', 'Support ticket routing Studio', 'Technology'),
+(13, 'Organization', 'Packaging defect detection Studio', 'Technology'),
+(14, 'Organization', 'Knowledge base search Studio', 'Technology'),
+(15, 'Organization', 'Delivery estimate model Studio', 'Technology'),
+(16, 'Organization', 'Survey feedback analysis Studio', 'Technology');
+
+INSERT INTO freelancer_profiles (user_id, headline, bio, hourly_rate) VALUES
+(17, 'Invoice field extraction', 'Extract supplier, subtotal and tax fields from sample invoices.', 150),
+(18, 'Retail demand forecast', 'Forecast weekly sales for three product categories.', 160),
+(19, 'Support ticket routing', 'Route customer messages into four support queues.', 170),
+(20, 'Packaging defect detection', 'Flag torn labels and missing seals in product images.', 180),
+(21, 'Knowledge base search', 'Return relevant passages from equipment manuals.', 190),
+(22, 'Delivery estimate model', 'Estimate arrival times using route and depot history.', 200);
+
+INSERT INTO freelancer_skills (freelancer_id, skill_id, proficiency_level) VALUES
+(17, 1, 'Advanced'),
+(18, 2, 'Advanced'),
+(19, 3, 'Advanced'),
+(20, 4, 'Advanced'),
+(21, 5, 'Advanced'),
+(22, 6, 'Advanced');
+
+INSERT INTO freelancer_services (freelancer_id, service_id, custom_rate) VALUES
+(17, 10, 1200),
+(18, 10, 1300),
+(19, 10, 1400),
+(20, 10, 1500),
+(21, 10, 1600),
+(22, 10, 1700);
+
+INSERT INTO projects (id, client_id, service_id, listing_type, title, description, budget, deadline, status, created_at) VALUES
+(8, 10, 10, 'AI Project', 'Invoice field extraction', 'Extract supplier, subtotal and tax fields from sample invoices.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00'),
+(9, 11, 10, 'AI Project', 'Retail demand forecast', 'Forecast weekly sales for three product categories.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00'),
+(10, 12, 10, 'AI Project', 'Support ticket routing', 'Route customer messages into four support queues.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00'),
+(11, 13, 10, 'AI Project', 'Packaging defect detection', 'Flag torn labels and missing seals in product images.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00'),
+(12, 14, 10, 'AI Project', 'Knowledge base search', 'Return relevant passages from equipment manuals.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00'),
+(13, 15, 10, 'AI Project', 'Delivery estimate model', 'Estimate arrival times using route and depot history.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00'),
+(14, 16, 10, 'AI Project', 'Survey feedback analysis', 'Summarize recurring complaints from survey text.', 1500, '2026-12-09', 'Completed', '2026-11-01 09:00:00');
+
+INSERT INTO project_requirements (project_id, requirement_order, requirement_text, priority) VALUES
+(8, 1, 'Extract supplier, subtotal and tax fields from sample invoices.', 'Must Have'),
+(9, 1, 'Forecast weekly sales for three product categories.', 'Must Have'),
+(10, 1, 'Route customer messages into four support queues.', 'Must Have'),
+(11, 1, 'Flag torn labels and missing seals in product images.', 'Must Have'),
+(12, 1, 'Return relevant passages from equipment manuals.', 'Must Have'),
+(13, 1, 'Estimate arrival times using route and depot history.', 'Must Have'),
+(14, 1, 'Summarize recurring complaints from survey text.', 'Must Have');
+
+INSERT INTO project_skills (project_id, skill_id) VALUES
+(8, 1),
+(9, 2),
+(10, 3),
+(11, 4),
+(12, 5),
+(13, 6),
+(14, 1);
+
+INSERT INTO proposals (id, project_id, freelancer_id, cover_letter, quoted_amount, delivery_days, status, submitted_at) VALUES
+(10, 8, 17, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00'),
+(11, 9, 18, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00'),
+(12, 10, 19, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00'),
+(13, 11, 20, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00'),
+(14, 12, 21, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00'),
+(15, 13, 22, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00'),
+(16, 14, 17, 'Deliver a measured baseline and a documented evaluation.', 1200, 14, 'Accepted', '2026-11-02 09:00:00');
+
+INSERT INTO assignments (id, project_id, proposal_id, client_id, freelancer_id, agreed_amount, assigned_at, completed_at) VALUES
+(4, 8, 10, 10, 17, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00'),
+(5, 9, 11, 11, 18, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00'),
+(6, 10, 12, 12, 19, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00'),
+(7, 11, 13, 13, 20, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00'),
+(8, 12, 14, 14, 21, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00'),
+(9, 13, 15, 15, 22, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00'),
+(10, 14, 16, 16, 17, 1200, '2026-11-03 09:00:00', '2026-11-18 09:00:00');
+
+INSERT INTO project_progress_updates (assignment_id, freelancer_id, title, update_text, completion_percent, created_at) VALUES
+(4, 17, 'Evaluation delivered', 'Extract supplier, subtotal and tax fields from sample invoices.', 100, '2026-11-17 09:00:00'),
+(5, 18, 'Evaluation delivered', 'Forecast weekly sales for three product categories.', 100, '2026-11-17 09:00:00'),
+(6, 19, 'Evaluation delivered', 'Route customer messages into four support queues.', 100, '2026-11-17 09:00:00'),
+(7, 20, 'Evaluation delivered', 'Flag torn labels and missing seals in product images.', 100, '2026-11-17 09:00:00'),
+(8, 21, 'Evaluation delivered', 'Return relevant passages from equipment manuals.', 100, '2026-11-17 09:00:00'),
+(9, 22, 'Evaluation delivered', 'Estimate arrival times using route and depot history.', 100, '2026-11-17 09:00:00'),
+(10, 17, 'Evaluation delivered', 'Summarize recurring complaints from survey text.', 100, '2026-11-17 09:00:00');
+
+INSERT INTO payments (id, assignment_id, client_id, freelancer_id, amount, commission_rate, commission_amount, reference_number, payment_note, status, paid_at, created_at) VALUES
+(8, 4, 10, 17, 1200, 10, 120, 'PAY-COURSEWORK-1', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00'),
+(9, 5, 11, 18, 1200, 10, 120, 'PAY-COURSEWORK-2', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00'),
+(10, 6, 12, 19, 1200, 10, 120, 'PAY-COURSEWORK-3', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00'),
+(11, 7, 13, 20, 1200, 10, 120, 'PAY-COURSEWORK-4', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00'),
+(12, 8, 14, 21, 1200, 10, 120, 'PAY-COURSEWORK-5', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00'),
+(13, 9, 15, 22, 1200, 10, 120, 'PAY-COURSEWORK-6', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00'),
+(14, 10, 16, 17, 1200, 10, 120, 'PAY-COURSEWORK-7', 'Final evaluation settlement', 'Paid', '2026-11-19 09:00:00', '2026-11-19 08:00:00');
+
+INSERT INTO reviews (assignment_id, reviewer_id, reviewee_id, rating, comment, created_at) VALUES
+(4, 10, 17, 4, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(4, 17, 10, 4, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00'),
+(5, 11, 18, 5, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(5, 18, 11, 5, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00'),
+(6, 12, 19, 4, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(6, 19, 12, 4, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00'),
+(7, 13, 20, 5, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(7, 20, 13, 5, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00'),
+(8, 14, 21, 4, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(8, 21, 14, 4, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00'),
+(9, 15, 22, 5, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(9, 22, 15, 5, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00'),
+(10, 16, 17, 4, 'Delivery included reproducible evaluation results.', '2026-11-20 09:00:00'),
+(10, 17, 16, 4, 'Project scope and validation criteria were clear.', '2026-11-20 09:00:00');
+
+INSERT INTO disputes (id, project_id, assignment_id, raised_by_user_id, subject, description, status, resolution_notes, resolved_by_admin_id, created_at, resolved_at) VALUES
+(3, 8, 4, 10, 'Scope clarification: Invoice field extraction', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(4, 9, 5, 11, 'Scope clarification: Retail demand forecast', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(5, 10, 6, 12, 'Scope clarification: Support ticket routing', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(6, 11, 7, 13, 'Scope clarification: Packaging defect detection', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(7, 12, 8, 14, 'Scope clarification: Knowledge base search', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(8, 13, 9, 15, 'Scope clarification: Delivery estimate model', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(9, 14, 10, 16, 'Scope clarification: Survey feedback analysis', 'Clarify which evaluation examples are in scope.', 'Resolved', 'Both parties agreed on the evaluation examples.', 1, '2026-11-05 09:00:00', '2026-11-06 09:00:00'),
+(10, 6, NULL, 3, 'Clarify training data license', 'Client requested confirmation of the permitted training dataset.', 'Open', NULL, NULL, '2026-12-07 09:00:00', NULL);
+
+COMMIT;
