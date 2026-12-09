@@ -1,0 +1,11 @@
+# Local database credentials (keep config/config.example.php tracked)
+config/config.php
+
+# Exclude assignment report files and temporary exports
+*.pdf
+*.docx
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
