@@ -158,3 +158,5 @@ mysql -u root -p < sql/03_seed_data.sql
 | Mutual ratings & reviews (1–5) | [`public/reviews.php`](public/reviews.php) | `reviews` (`chk_reviews_rating`, `uq_reviews_assignment_reviewer`) |
 | Admin user suspension, catalog management, monitor, disputes, settings | [`public/admin/dashboard.php`](public/admin/dashboard.php), [`public/admin/users.php`](public/admin/users.php), [`public/admin/catalog.php`](public/admin/catalog.php), [`public/admin/monitor.php`](public/admin/monitor.php), [`public/admin/disputes.php`](public/admin/disputes.php), [`public/disputes.php`](public/disputes.php) | `users`, `service_categories`, `ai_services`, `ai_skills`, `payments`, `disputes`, `platform_settings` |
 | Manager read-only reporting, monthly trends, revenue & empty states | [`public/manager/dashboard.php`](public/manager/dashboard.php) | `vw_project_assignment_summary`, `vw_payment_report`, `vw_freelancer_rating_summary` |
+
+- Manager analytics dashboard and reporting views verified by Ahamed Nilas.
