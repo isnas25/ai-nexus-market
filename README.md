@@ -160,3 +160,5 @@ mysql -u root -p < sql/03_seed_data.sql
 | Manager read-only reporting, monthly trends, revenue & empty states | [`public/manager/dashboard.php`](public/manager/dashboard.php) | `vw_project_assignment_summary`, `vw_payment_report`, `vw_freelancer_rating_summary` |
 
 - Manager analytics dashboard and reporting views verified by Ahamed Nilas.
+- Database endpoints, API integration, and SQL routines verified by R.M. Mohamed Rizni.
+- 
